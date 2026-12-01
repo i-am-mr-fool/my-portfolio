@@ -261,3 +261,46 @@ body{overflow-y:auto}
   .software-card{right:-2%;top:8%;transform:scale(.76) rotate(-5deg)}
   .signature{font-size:25px;bottom:8%}
 }
+
+/* Contact page refinement */
+.contact-section{justify-content:center;padding-top:132px;padding-bottom:38px;}
+.contact-heading{margin-bottom:30px;}
+.contact-heading h2{font-size:clamp(42px,4.4vw,60px);margin:5px 0 10px;}
+.contact-heading p{font-size:15px;margin:0 auto;max-width:560px;}
+.contact-layout{width:min(100%,960px);margin:0 auto;}
+.contact-panel{max-width:none;min-height:245px;padding:36px 40px;display:grid;grid-template-columns:minmax(0,1fr) 260px;align-items:center;gap:35px;position:relative;overflow:hidden;border-radius:24px;background:linear-gradient(115deg,rgba(17,39,49,.78),rgba(9,26,35,.72));}
+.contact-panel:before{content:"";position:absolute;width:300px;height:300px;right:145px;top:-205px;border-radius:50%;border:1px solid rgba(120,245,139,.13);box-shadow:0 0 0 24px rgba(120,245,139,.025),0 0 0 48px rgba(120,245,139,.02);pointer-events:none;}
+.contact-main,.contact-action{position:relative;z-index:1;}
+.contact-label{font-size:9px;letter-spacing:2.5px;font-weight:700;}
+.contact-main h3{font:750 clamp(25px,3vw,36px)/1.12 Outfit,sans-serif;letter-spacing:-1px;margin:13px 0 10px;}
+.contact-main h3 em{font-style:normal;color:var(--green);}
+.contact-description{max-width:520px;color:var(--muted);font-size:13px;line-height:1.7;margin:0 0 18px;}
+.email-large{font:650 clamp(15px,1.7vw,20px) Outfit,sans-serif;margin:0;display:inline-flex;align-items:center;gap:8px;overflow-wrap:anywhere;}
+.email-large span{color:var(--green);font-size:18px;transition:transform .2s;}
+.email-large:hover{color:var(--green);}
+.email-large:hover span{transform:translate(3px,-3px);}
+.contact-action{min-height:175px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;border-left:1px solid var(--panel-border);padding-left:30px;}
+.contact-orbit{width:66px;height:66px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(120,245,139,.3);background:radial-gradient(circle,rgba(120,245,139,.17),rgba(120,245,139,.025) 70%);box-shadow:0 0 35px rgba(85,238,117,.1);}
+.contact-orbit span{font-size:31px;color:var(--green);text-shadow:0 0 18px rgba(120,245,139,.7);}
+.action-caption{font-size:9px;letter-spacing:2px;color:var(--muted);font-weight:700;}
+.mail-button{white-space:nowrap;padding:14px 19px;font-size:12px;gap:12px;border-radius:30px;}
+.contact-action small{font-size:10px;color:var(--muted);}
+.contact-meta{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px;}
+.meta-item{min-width:0;display:flex;align-items:center;gap:12px;padding:13px 16px;border:1px solid var(--panel-border);border-radius:15px;background:rgba(12,29,39,.48);}
+.meta-icon{width:34px;height:34px;flex:0 0 34px;display:grid;place-items:center;border:1px solid rgba(120,245,139,.18);border-radius:11px;color:var(--green);background:rgba(120,245,139,.06);font-size:17px;}
+.meta-item small{display:block;font-size:8px;letter-spacing:1.5px;color:var(--muted);margin-bottom:4px;}
+.meta-item strong,.meta-item a{display:block;font-size:11px;font-weight:600;overflow-wrap:anywhere;}
+.meta-item a:hover{color:var(--green);}
+.contact-section footer{max-width:960px;margin:27px auto 0;padding-top:17px;border-top:1px solid rgba(193,220,224,.09);width:100%;font-size:10px;}
+@media(max-width:800px){
+ .contact-section{padding-top:112px;padding-bottom:40px;}
+ .contact-heading{margin-bottom:25px;}
+ .contact-heading p{font-size:13px;}
+ .contact-panel{grid-template-columns:1fr;padding:27px 24px;gap:22px;}
+ .contact-action{border-left:0;border-top:1px solid var(--panel-border);padding:22px 0 0;min-height:0;}
+ .contact-meta{grid-template-columns:1fr;gap:9px;}
+ .meta-item{padding:11px 13px;}
+ .contact-section footer{margin-top:24px;}
+}
+@media(max-width:430px){.contact-main h3{font-size:28px}.email-large{font-size:14px}.contact-panel{padding:24px 19px}.contact-section footer{font-size:9px}}
+@media(min-width:801px) and (max-height:720px){.contact-section{padding-top:115px;padding-bottom:24px}.contact-heading{margin-bottom:22px}.contact-panel{min-height:220px;padding-top:25px;padding-bottom:25px}.contact-action{min-height:150px}.contact-section footer{margin-top:20px}}
