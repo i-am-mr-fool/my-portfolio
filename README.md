@@ -16,3 +16,6 @@ Upload the contents of this ZIP to your GitHub repository (keep the `assets` fol
 
 ## Change the portrait
 Replace `assets/portrait.jpeg` with your preferred portrait, keeping the same filename.
+
+
+Contact button: The “Start a Conversation” button opens the visitor’s default email app with your address (mdnahidislam141894@gmail.com), a project-inquiry subject, and a starter message pre-filled. The visitor reviews and sends the email from their own account.
