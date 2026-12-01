@@ -11,26 +11,37 @@ function moveSlider(button){
   navSlider.style.width=rect.width+'px';
   navSlider.style.transform=`translateX(${rect.left-shell.left-5}px)`;
 }
-function showSection(id){
-  const target=document.getElementById(id);
-  if(!target)return;
+function setActive(id){
   current=id;
-  sections.forEach(s=>s.classList.toggle('active-section',s.id===id));
   navButtons.forEach(b=>b.classList.toggle('active',b.dataset.target===id));
   moveSlider(navButtons.find(b=>b.dataset.target===id));
-  navShell.classList.remove('open');
-  if(mobileMenu)mobileMenu.setAttribute('aria-expanded','false');
-  window.scrollTo({top:0,behavior:'smooth'});
-  history.replaceState(null,'','#'+id);
 }
-document.querySelectorAll('[data-target]').forEach(el=>el.addEventListener('click',()=>showSection(el.dataset.target)));
+function goToSection(id){
+  const target=document.getElementById(id);
+  if(!target)return;
+  navShell.classList.remove('open');
+  mobileMenu?.setAttribute('aria-expanded','false');
+  target.scrollIntoView({behavior:'smooth',block:'start'});
+  setActive(id);
+}
+document.querySelectorAll('[data-target]').forEach(el=>el.addEventListener('click',()=>goToSection(el.dataset.target)));
 window.addEventListener('resize',()=>moveSlider(navButtons.find(b=>b.dataset.target===current)));
 mobileMenu?.addEventListener('click',()=>{
   navShell.classList.toggle('open');
   mobileMenu.setAttribute('aria-expanded',navShell.classList.contains('open'));
 });
 const initial=location.hash.replace('#','');
-if(sections.some(s=>s.id===initial))showSection(initial);else moveSlider(navButtons[0]);
+if(sections.some(s=>s.id===initial)){
+  setTimeout(()=>document.getElementById(initial)?.scrollIntoView(),80);
+  setActive(initial);
+}else moveSlider(navButtons[0]);
+
+// Keep the navigation state in sync as the visitor scrolls through the page.
+const sectionObserver=new IntersectionObserver(entries=>{
+  const visible=entries.filter(e=>e.isIntersecting).sort((a,b)=>b.intersectionRatio-a.intersectionRatio)[0];
+  if(visible)setActive(visible.target.id);
+},{rootMargin:'-25% 0px -45% 0px',threshold:[0,.15,.3,.5,.7]});
+sections.forEach(section=>sectionObserver.observe(section));
 
 const themeToggle=document.getElementById('themeToggle');
 const themeIcon=document.getElementById('themeIcon');
@@ -47,14 +58,15 @@ document.getElementById('year').textContent=new Date().getFullYear();
 window.addEventListener('scroll',()=>{
   const max=document.documentElement.scrollHeight-window.innerHeight;
   document.getElementById('pageProgress').style.width=(max>0?window.scrollY/max*100:0)+'%';
-});
-// Scroll-driven brand zoom: scales the logo gently in and out with scroll direction.
-let lastScroll=window.scrollY;
+},{passive:true});
+
+// Scroll-reactive logo scale eases back to its normal size after each scroll movement.
+let logoScrollTimer;
 const brand=document.querySelector('.brand');
 window.addEventListener('scroll',()=>{
-  const now=window.scrollY, delta=now-lastScroll;
-  const scale=Math.max(.88,Math.min(1.12,1+Math.min(35,Math.abs(delta))*.003*(delta>=0?1:-1)));
-  brand.style.transform=`scale(${scale})`;
-  brand.style.transition='transform .35s cubic-bezier(.2,.8,.2,1)';
-  lastScroll=now;
+  const now=window.scrollY;
+  brand.style.transform=`scale(${now>10?1.08:1})`;
+  brand.style.transition='transform .45s cubic-bezier(.2,.8,.2,1)';
+  clearTimeout(logoScrollTimer);
+  logoScrollTimer=setTimeout(()=>brand.style.transform='scale(1)',180);
 },{passive:true});

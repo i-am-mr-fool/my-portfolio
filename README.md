@@ -13,10 +13,7 @@ Just open `index.html` in a browser. No build tools or dependencies are required
    `.brand img { max-width: 110px; max-height: 48px; object-fit: contain; }`
 
 ## Add your portrait
-Put your photo at `assets/portrait.png`. Then in `style.css`, add:
-`.portrait-placeholder { background: url("assets/portrait.png") center top / cover no-repeat; }`
-and hide the placeholder labels:
-`.portrait-initials, .portrait-caption { display:none; }`
+Your portrait is already included as `assets/portrait.jpeg`. Replace that file with your preferred portrait (keep the same filename) if you want to update it.
 
 ## Customize projects
 Edit the sample project cards in `index.html`. Replace the art blocks with video thumbnails or embed links as needed.
@@ -28,4 +25,4 @@ Edit the sample project cards in `index.html`. Replace the art blocks with video
 4. Under **Build and deployment**, choose **Deploy from a branch**, select `main` and `/ (root)`, then Save.
 5. Wait for the Pages URL to appear.
 
-The theme toggle, section navigation, animated glass navigation slider, mobile menu, scroll progress, scroll-reactive logo scale, and email links are functional. The contact action opens the visitor's email application.
+The theme toggle, scrollable sections, animated glass navigation slider, mobile menu, scroll progress, scroll-reactive logo scale, and email links are functional. The contact action opens the visitor's email application.
