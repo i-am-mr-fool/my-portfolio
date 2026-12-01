@@ -103,3 +103,161 @@ body{overflow-y:auto}
   }
   .portrait-photo{object-position:center 10%}
 }
+
+
+/* ===== Reference-inspired hero portrait redesign ===== */
+.hero{
+  min-height:100vh;
+  padding-top:145px;
+  padding-bottom:0;
+  align-items:center;
+  isolation:isolate;
+  background:
+    radial-gradient(ellipse at 74% 54%, rgba(33,112,62,.20), transparent 42%),
+    radial-gradient(ellipse at 52% 90%, rgba(23,91,55,.13), transparent 48%);
+}
+.hero-copy{
+  width:48%;
+  max-width:680px;
+  z-index:5;
+  padding-bottom:34px;
+}
+.hero h1{
+  font-size:clamp(54px,6.4vw,92px);
+  letter-spacing:-4px;
+  line-height:.98;
+  white-space:normal;
+  text-shadow:0 4px 35px rgba(0,0,0,.24);
+}
+.hero h1 span{
+  display:block;
+  color:#80f58b;
+}
+.hero-visual{
+  right:0;
+  bottom:0;
+  width:57%;
+  height:100%;
+  z-index:2;
+  align-items:flex-end;
+  justify-content:center;
+  pointer-events:none;
+}
+.portrait-orbit{
+  width:min(54vw,720px);
+  height:min(54vw,720px);
+  right:-1%;
+  bottom:-30%;
+  border-color:rgba(117,246,137,.48);
+  background:radial-gradient(ellipse at 50% 45%,rgba(93,224,117,.13),transparent 68%);
+}
+.portrait-glow{
+  width:88%;
+  height:75%;
+  right:0;
+  bottom:-2%;
+  background:radial-gradient(ellipse at 50% 58%,rgba(71,215,105,.35),rgba(14,94,57,.13) 56%,transparent 76%);
+  filter:blur(28px);
+}
+.portrait-placeholder{
+  width:min(43vw,590px);
+  height:min(54vw,720px);
+  position:relative;
+  z-index:3;
+  overflow:hidden !important;
+  border-radius:48% 48% 0 0 !important;
+  border:1px solid rgba(140,255,166,.18) !important;
+  border-bottom:0 !important;
+  background:linear-gradient(180deg,rgba(45,111,64,.10),rgba(1,13,18,.05)) !important;
+  box-shadow:0 -10px 80px rgba(74,233,111,.12);
+}
+.portrait-photo{
+  inset:0 !important;
+  width:100% !important;
+  height:100% !important;
+  object-fit:cover !important;
+  object-position:center 12% !important;
+  border-radius:0 !important;
+  -webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 87%,transparent 100%) !important;
+  mask-image:linear-gradient(to bottom,#000 0%,#000 87%,transparent 100%) !important;
+  filter:drop-shadow(0 0 24px rgba(77,255,125,.15));
+}
+.software-card{
+  right:1%;
+  top:17%;
+  z-index:6;
+  padding:14px 17px;
+  border-radius:18px;
+  background:rgba(9,25,31,.72);
+  border-color:rgba(181,235,195,.19);
+  backdrop-filter:blur(18px);
+}
+.signature{
+  right:0;
+  bottom:8%;
+  z-index:7;
+  font-size:clamp(25px,3.1vw,43px);
+  line-height:1.02;
+  text-shadow:0 3px 22px rgba(0,0,0,.75);
+}
+.signature i{background:#80f58b}
+.hero .contact-strip{margin-top:52px}
+@media(min-width:801px){
+  .hero-copy{width:46%}
+  .hero-visual{width:58%}
+}
+@media(max-width:1100px) and (min-width:801px){
+  .hero-copy{width:47%}
+  .hero-visual{width:55%}
+  .portrait-placeholder{width:min(45vw,500px);height:min(58vw,620px)}
+  .software-card{right:0;top:16%}
+}
+@media(max-width:800px){
+  .hero{
+    min-height:auto;
+    padding-top:120px;
+    padding-bottom:0;
+    display:flex;
+    flex-direction:column;
+    align-items:stretch;
+    overflow:hidden;
+  }
+  .hero-copy{width:100%;max-width:none;padding-bottom:8px}
+  .hero h1{font-size:clamp(48px,11vw,72px);letter-spacing:-2.5px}
+  .hero-visual{
+    position:relative;
+    right:auto;
+    bottom:auto;
+    width:100%;
+    height:min(112vw,540px);
+    min-height:390px;
+    margin:14px auto 0;
+    display:flex;
+  }
+  .portrait-placeholder{
+    width:min(88vw,450px);
+    height:100%;
+    max-height:530px;
+  }
+  .portrait-orbit{
+    width:min(105vw,530px);
+    height:min(105vw,530px);
+    right:50%;
+    transform:translateX(50%);
+    bottom:-24%;
+  }
+  .portrait-glow{width:100%;right:0;height:75%}
+  .portrait-photo{object-position:center 10% !important}
+  .software-card{right:1%;top:9%;transform:scale(.88) rotate(-5deg);transform-origin:top right}
+  .signature{right:2%;bottom:8%;font-size:29px}
+  .contact-strip{margin-top:28px}
+  .scroll-hint{display:none}
+}
+@media(max-width:430px){
+  .hero{padding-left:5%;padding-right:5%}
+  .hero h1{font-size:47px}
+  .hero-visual{min-height:360px;height:105vw}
+  .portrait-placeholder{width:94%;height:100%}
+  .software-card{right:-2%;top:8%;transform:scale(.76) rotate(-5deg)}
+  .signature{font-size:25px;bottom:8%}
+}
