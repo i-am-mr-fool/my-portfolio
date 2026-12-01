@@ -70,3 +70,29 @@ window.addEventListener('scroll',()=>{
   clearTimeout(logoScrollTimer);
   logoScrollTimer=setTimeout(()=>brand.style.transform='scale(1)',180);
 },{passive:true});
+
+
+// Reveal each main section smoothly as it enters the viewport.
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (!reduceMotion && 'IntersectionObserver' in window) {
+  const revealTargets = document.querySelectorAll('.section > *');
+  revealTargets.forEach((element, index) => {
+    element.classList.add('scroll-reveal');
+    element.style.transitionDelay = `${Math.min(index % 3, 2) * 90}ms`;
+  });
+
+  const revealObserver = new IntersectionObserver((entries, observer) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -45px 0px' });
+
+  revealTargets.forEach(element => revealObserver.observe(element));
+} else {
+  document.querySelectorAll('.section > *').forEach(element => {
+    element.classList.add('is-visible');
+  });
+}
