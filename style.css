@@ -63,3 +63,43 @@ body{overflow-y:auto}
     object-position:center bottom;
   }
 }
+
+
+/* Portrait: head/upper portion rises outside the decorative shape;
+   lower portion is clipped into the rounded arch/oval silhouette. */
+.portrait-placeholder{
+  width:min(39vw,520px);
+  height:min(48vw,650px);
+  position:relative;
+  overflow:visible !important;
+  border-radius:0 !important;
+  background:transparent !important;
+  z-index:3;
+}
+.portrait-photo{
+  position:absolute;
+  left:0;
+  bottom:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center 12%;
+  border-radius:0 !important;
+  /* Union of a clear upper rectangle and a rounded lower silhouette. */
+  -webkit-mask-image:
+    linear-gradient(to bottom, #000 0%, #000 43%, transparent 43.2%),
+    radial-gradient(ellipse 78% 66% at 50% 76%, #000 98.5%, transparent 100%);
+  -webkit-mask-composite: source-over;
+  mask-image:
+    linear-gradient(to bottom, #000 0%, #000 43%, transparent 43.2%),
+    radial-gradient(ellipse 78% 66% at 50% 76%, #000 98.5%, transparent 100%);
+  mask-composite: add;
+  filter:drop-shadow(0 0 22px rgba(77,255,125,.12));
+}
+@media(max-width:800px){
+  .portrait-placeholder{
+    width:min(88vw,460px);
+    height:min(112vw,520px);
+  }
+  .portrait-photo{object-position:center 10%}
+}
